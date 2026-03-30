@@ -1,0 +1,73 @@
+package ma.edu.nativecompute;
+
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+public class HomeActivityTest {
+
+    @Rule
+    public ActivityScenarioRule<HomeActivity> activityRule =
+            new ActivityScenarioRule<>(HomeActivity.class);
+
+    @Test
+    public void testGreetingNotNull() {
+        activityRule.getScenario().onActivity(activity -> {
+            String msg = activity.greetingMessage();
+            assertNotNull("greetingMessage ne doit pas etre null", msg);
+            assertFalse("greetingMessage ne doit pas etre vide", msg.isEmpty());
+        });
+    }
+
+    @Test
+    public void testComputePowerPositive() {
+        activityRule.getScenario().onActivity(activity -> {
+            long result = activity.computePower(2, 8);
+            assertEquals("2^8 doit valoir 256", 256L, result);
+        });
+    }
+
+    @Test
+    public void testComputePowerNegativeExp() {
+        activityRule.getScenario().onActivity(activity -> {
+            long result = activity.computePower(3, -1);
+            assertEquals("Exposant negatif doit retourner -1", -1L, result);
+        });
+    }
+
+    @Test
+    public void testMirrorText() {
+        activityRule.getScenario().onActivity(activity -> {
+            String mirrored = activity.mirrorText("ABCD");
+            assertEquals("Miroir de ABCD = DCBA", "DCBA", mirrored);
+        });
+    }
+
+    @Test
+    public void testMirrorEmptyString() {
+        activityRule.getScenario().onActivity(activity -> {
+            String mirrored = activity.mirrorText("");
+            assertEquals("Miroir de vide = vide", "", mirrored);
+        });
+    }
+
+    @Test
+    public void testAverageArray() {
+        activityRule.getScenario().onActivity(activity -> {
+            float avg = activity.averageArray(new float[]{10f, 20f, 30f});
+            assertEquals("Moyenne de {10,20,30} = 20", 20.0f, avg, 0.01f);
+        });
+    }
+
+    @Test
+    public void testAverageEmptyArray() {
+        activityRule.getScenario().onActivity(activity -> {
+            float avg = activity.averageArray(new float[]{});
+            assertEquals("Tableau vide doit retourner -1", -1.0f, avg, 0.001f);
+        });
+    }
+}
